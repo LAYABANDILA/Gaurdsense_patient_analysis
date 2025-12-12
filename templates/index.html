@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GuardSense — Upload Patient Video</title>
+    <style>
+        /* -----------------------------
+           DARK PREMIUM BACKGROUND UI
+        ------------------------------*/
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            font-family: "Poppins", Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #071521; /* Deep navy */
+            color: #ffffff;
+        }
+
+        /* -----------------------------
+           CARD (Glass + Glow Effect)
+        ------------------------------*/
+        .upload-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px 50px;
+            border-radius: 20px;
+            width: 420px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0px 0px 25px rgba(0, 255, 255, 0.08);
+            animation: fadeIn 1.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0px); }
+        }
+
+        /* Title */
+        h1 {
+            font-size: 26px;
+            color: #c3eaff;
+            font-weight: 600;
+        }
+
+        /* File input */
+        input[type="file"] {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            padding: 12px;
+            width: 100%;
+            color: #cce7ff;
+            border-radius: 10px;
+            margin-top: 25px;
+            margin-bottom: 25px;
+        }
+
+        /* Upload Button */
+        button {
+            background: linear-gradient(135deg, #00c6ff, #008cff);
+            padding: 12px 25px;
+            width: 100%;
+            font-size: 17px;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            color: #ffffff;
+            box-shadow: 0 4px 18px rgba(0, 174, 255, 0.4);
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            transform: scale(1.07);
+            box-shadow: 0 6px 25px rgba(0, 174, 255, 0.6);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="upload-card">
+        <h1>GuardSense — Upload Patient Video</h1>
+
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <input type="file" name="video" required>
+            <button type="submit">Upload & Analyze</button>
+        </form>
+    </div>
+</body>
+</html>

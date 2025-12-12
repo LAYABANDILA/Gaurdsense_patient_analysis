@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>GuardSense — Analysis Result</title>
+
+    <style>
+        /* --------- BACKGROUND GRADIENT --------- */
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #7f5bff, #4ac7fa, #a56bff);
+            background-size: 400% 400%;
+            animation: gradientFlow 12s ease infinite;
+            color: #ffffff;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 0%; }
+            50% { background-position: 100% 100%; }
+            100% { background-position: 0% 0%; }
+        }
+
+        /* --------- GLASS EFFECT CARD --------- */
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 35px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        h1, h2, h3, h4 {
+            margin: 0 0 10px;
+            color: #ffffff;
+        }
+
+        p, li {
+            color: #f0f0f0;
+            font-size: 1rem;
+        }
+
+        ul { margin-left: 20px; }
+
+        .label {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .sub {
+            color: #e0e0e0;
+            font-size: 0.9rem;
+        }
+
+        .emoji-box {
+            text-align: center;
+        }
+
+        .big-emoji {
+            font-size: 80px;
+            margin-bottom: 2px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            margin-top: 8px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.25);
+            font-weight: bold;
+            color: white;
+        }
+
+        a {
+            color: #ffdaff;
+            text-decoration: underline;
+        }
+
+        @media(max-width:900px){
+            .container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Patient Analysis</h1>
+
+    <div class="container">
+
+        <!-- LEFT SIDE — DETAILED SUMMARY CARD -->
+        <div class="card">
+            <h2>Overall</h2>
+
+            <p><strong>Frames:</strong> {{ summary.n_frames }}</p>
+            <p><strong>FPS:</strong> {{ summary.fps }}</p>
+
+            <hr style="border-color:rgba(255,255,255,0.3); margin:15px 0;">
+
+            <!-- BEHAVIOR -->
+            {% set beh = summary.behavior.label %}
+            {% if beh == 'AGGRESSIVE' %}
+                {% set beh_emoji = '😡' %}
+            {% else %}
+                {% set beh_emoji = '🙂' %}
+            {% endif %}
+
+            <h3>Behavior</h3>
+            <p class="label">{{ beh_emoji }} {{ summary.behavior.label }}
+                <span class="sub">(Confidence: {{ '%.2f'|format(summary.behavior.confidence*100) }}%)</span>
+            </p>
+
+            <h4>Reasons:</h4>
+            <ul>
+                {% for r in summary.behavior.reasons %}
+                <li>{{ r }}</li>
+                {% endfor %}
+            </ul>
+
+            <h4>Precautions:</h4>
+            <ul>
+                {% for p in summary.behavior.precautions %}
+                <li>{{ p }}</li>
+                {% endfor %}
+            </ul>
+
+            <hr style="border-color:rgba(255,255,255,0.3); margin:15px 0;">
+
+            <!-- FALL -->
+            {% set fall = summary.fall.label %}
+            {% if fall == 'FALL' %}
+                {% set fall_emoji = '🤕' %}
+            {% else %}
+                {% set fall_emoji = '✅' %}
+            {% endif %}
+
+            <h3>Fall Status</h3>
+            <p class="label">{{ fall_emoji }} {{ summary.fall.label }}
+                <span class="sub">(Confidence: {{ '%.2f'|format(summary.fall.confidence*100) }}%)</span>
+            </p>
+
+            <!-- POSTURE -->
+            {% set post = summary.posture.label %}
+            {% if post == 'lying' %}
+                {% set post_emoji = '🛌' %}
+            {% elif post == 'standing' %}
+                {% set post_emoji = '🧍' %}
+            {% else %}
+                {% set post_emoji = '❓' %}
+            {% endif %}
+
+            <h3>Posture</h3>
+            <p class="label">{{ post_emoji }} {{ post }}</p>
+
+            <br><br>
+            <a href="/">➜ Analyze Another Video</a>
+        </div>
+
+
+        <!-- RIGHT SIDE — QUICK STATUS EMOJI CARD -->
+        <div class="card emoji-box">
+            <h3>Quick Patient Status</h3>
+
+            <!-- Behavior emoji -->
+            <div class="big-emoji">
+                {% if summary.behavior.label == 'AGGRESSIVE' %}
+                    😡
+                {% else %}
+                    🙂
+                {% endif %}
+            </div>
+            <div class="badge">Behavior: {{ summary.behavior.label }}</div>
+
+            <br>
+
+            <!-- Fall emoji -->
+            <div class="big-emoji">
+                {% if summary.fall.label == 'FALL' %}
+                    🤕
+                {% else %}
+                    ✅
+                {% endif %}
+            </div>
+            <div class="badge">Fall: {{ summary.fall.label }}</div>
+
+            <br>
+
+            <!-- Posture emoji -->
+            <div class="big-emoji">
+                {{ post_emoji }}
+            </div>
+            <div class="badge">Posture: {{ summary.posture.label }}</div>
+        </div>
+
+    </div>
+
+</body>
+</html>
